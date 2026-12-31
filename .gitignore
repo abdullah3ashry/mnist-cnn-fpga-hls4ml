@@ -19,3 +19,17 @@ Thumbs.db
 .Xil/
 *.backup.log
 *.backup.jou
+
+# HLS build intermediates and compiled binaries (keep C++ sources, scripts, reports, and Verilog RTL)
+hls4ml_prj/*/*_prj/solution1/.autopilot/
+hls4ml_prj/*/*_prj/solution1/csim/build/
+hls4ml_prj/*/*_prj/solution1/impl/
+hls4ml_prj/*/*_prj/solution1/syn/systemc/
+hls4ml_prj/*/*_prj/solution1/syn/vhdl/
+hls4ml_prj/*/firmware/*.dll
+hls4ml_prj/*/firmware/*.so
+*.o
+*.bc
+*.adb
+*.exe
+*.dll

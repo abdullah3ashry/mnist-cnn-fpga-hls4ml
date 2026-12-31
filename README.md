@@ -10,7 +10,7 @@
 
 - **Task 1 (CNN Training in Python):** Complete
 - **Task 2 (Fixed-Point Quantization & Evaluation):** Complete
-- **Task 3 (`hls4ml` Conversion, Simulation, & Vitis HLS Synthesis):** Next
+- **Task 3 (`hls4ml` Conversion, Simulation, & Vitis HLS Synthesis):** Complete (14-point multi-variable DSE + decision plots)
 
 ---
 
@@ -26,6 +26,10 @@ uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 
 # 3. Run Task 2 — Profile ranges, quantize (ap_fixed & TFLite INT8), and check hls4ml parsing
 .venv\Scripts\python.exe task2_quantize_cnn.py
+
+# 4. Run Task 3 — hls4ml conversion, C++ validation, Vitis HLS 2026.1 synthesis sweep, & decision plots
+.venv\Scripts\python.exe task3_hls4ml_dse.py --all
+.venv\Scripts\python.exe task3_plot_dse.py
 ```
 
 ### Dataset & Preprocessing
@@ -78,19 +82,36 @@ Using dynamic ranges measured on the 1,000-image calibration subset (`|w| <= 0.7
 
 ---
 
+## Task 3 — `hls4ml` Conversion & Vitis HLS 2026.1 DSE Highlights
+
+*(All latency, II, clock, throughput, and utilization numbers are **Vitis HLS 2026.1 synthesis estimates** for `xc7z020clg400-1`, not measured physical board performance.)*
+
+- **Baseline (`rf72_fixed8_clk10`):** `98.80%` HLS C++ accuracy (1,000 imgs), `98.00%` / `100%` FP32 agreement in Vitis `csim` (100 imgs), `62,730` cycles (`824.3 us`), `1,213 FPS`, `52,110` LUT (`97.95%`), `22,377` FF (`21.03%`), `1` DSP (`0.45%`), `75` BRAM18K (`26.79%`), `76` Verilog `.v` RTL files.
+- **Minimum Area (`rf144_fixed8_clk10`):** `86.84%` LUT (`46,198`), `22.86%` BRAM (`64`), `98.80%` C++ accuracy, `825.2 us` latency.
+- **Timing Closed (`rf72_fixed8_clk15`):** `+1.80 ns` slack (`13.20 / 15.0 ns`), `96.57%` LUT, `98.80%` C++ accuracy.
+- **Per-Layer Dataflow-Balanced (`balanced_rf_fixed8_clk10`):** `9,530` cycles (`113.5 us`, **7.3× speedup**), `8,924 FPS`, `11.91 ns` est. clock, `53,390` LUT (`100.36%`).
+- See [results/task3/task3_decision_guide.md](results/task3/task3_decision_guide.md) and `results/task3/fig1..fig5_*.png` for full sweep charts.
+
+---
+
 ## Repository Structure
 
 ```text
 ├── CIE452_Assignment_FPGA_HLS_hls4ml.pdf   # Assignment specification
+├── AGENTS.md                               # Workspace rule (auto-maintains PROGRESS.md)
+├── PROGRESS.md                             # Session handoff tracker & verified metrics
 ├── README.md                               # Project overview & reproduction guide
 ├── requirements.txt                        # Pinned Python dependencies
 ├── task1_train_cnn.py                      # Task 1: CNN training & evaluation
 ├── task2_quantize_cnn.py                   # Task 2: Fixed-point quantization & hls4ml check
+├── task3_hls4ml_dse.py                     # Task 3: hls4ml conversion, validation & Vitis DSE
+├── task3_plot_dse.py                       # Task 3: DSE decision graphs & guide generator
 ├── models/
 │   ├── mnist_cnn_fp32.keras                # Best FP32 checkpoint (Keras 3 format)
 │   ├── mnist_cnn_fp32.h5                   # Best FP32 checkpoint (HDF5 copy)
 │   ├── mnist_cnn_fixed8_weights.keras      # FP32 graph with ap_fixed<8,2>-snapped weights
 │   └── mnist_cnn_int8.tflite               # TFLite full-integer INT8 reference model
+├── hls4ml_prj/                             # Generated hls4ml C++ projects & synthesis outputs
 └── results/
     ├── task1_metrics.json                  # Task 1 architecture, config, history, & metrics
     ├── task1_training_curves.png           # Train/val accuracy and loss curves
@@ -98,5 +119,12 @@ Using dynamic ranges measured on the 1,000-image calibration subset (`|w| <= 0.7
     ├── quantization_config.json            # Per-layer ap_fixed map for Task 3 hls4ml
     ├── task2_metrics.json                  # Calibration ranges, sweep, & sample comparisons
     ├── task2_comparison_table.md           # Formatted Task 2 comparison & trade-off report
-    └── task2_quantization_tradeoff.png     # 4-panel quantization analysis plots
+    ├── task2_quantization_tradeoff.png     # 4-panel quantization analysis plots
+    └── task3/
+        ├── dse_results.json / .csv         # Full 14-point HLS synthesis & validation dataset
+        ├── task3_decision_guide.md         # Master comparison table & variable selection guide
+        ├── fig1..fig5_*.png                # Decision plots (RF, Precision, Clock, Strategy, Pareto)
+        ├── reports/                        # Per-run csynth.rpt/.xml, csim logs, hls_config.json
+        ├── rtl_baseline/                   # Clean Verilog RTL for rf72_fixed8_clk10 (76 .v files)
+        └── rtl_balanced/                   # Clean Verilog RTL for balanced_rf_fixed8_clk10
 ```

@@ -1,0 +1,149 @@
+{
+  "Model": {
+    "Precision": {
+      "default": "fixed<8,5,RND,SAT>"
+    },
+    "ReuseFactor": 144,
+    "Strategy": "Resource"
+  },
+  "LayerName": {
+    "input_image": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<8,2,RND,SAT>"
+      }
+    },
+    "conv1": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<8,5,RND,SAT>",
+        "weight": "fixed<8,2,RND,SAT>",
+        "bias": "fixed<8,2,RND,SAT>",
+        "accum": "fixed<18,8,RND,SAT>"
+      },
+      "ReuseFactor": 144,
+      "ParallelizationFactor": 1,
+      "ConvImplementation": "LineBuffer"
+    },
+    "relu1": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<8,5,RND,SAT>",
+        "table": "fixed<18,8,TRN,WRAP,0>"
+      },
+      "ReuseFactor": 144,
+      "TableSize": 1024
+    },
+    "pool1": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<8,5,RND,SAT>",
+        "accum": "fixed<18,8,RND,SAT>"
+      },
+      "ReuseFactor": 144,
+      "ConvImplementation": "LineBuffer"
+    },
+    "conv2": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<8,5,RND,SAT>",
+        "weight": "fixed<8,2,RND,SAT>",
+        "bias": "fixed<8,2,RND,SAT>",
+        "accum": "fixed<18,8,RND,SAT>"
+      },
+      "ReuseFactor": 144,
+      "ParallelizationFactor": 1,
+      "ConvImplementation": "LineBuffer"
+    },
+    "relu2": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<8,5,RND,SAT>",
+        "table": "fixed<18,8,TRN,WRAP,0>"
+      },
+      "ReuseFactor": 144,
+      "TableSize": 1024
+    },
+    "pool2": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<8,5,RND,SAT>",
+        "accum": "fixed<18,8,RND,SAT>"
+      },
+      "ReuseFactor": 144,
+      "ConvImplementation": "LineBuffer"
+    },
+    "conv3": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<8,5,RND,SAT>",
+        "weight": "fixed<8,2,RND,SAT>",
+        "bias": "fixed<8,2,RND,SAT>",
+        "accum": "fixed<18,8,RND,SAT>"
+      },
+      "ReuseFactor": 144,
+      "ParallelizationFactor": 1,
+      "ConvImplementation": "LineBuffer"
+    },
+    "relu3": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<8,5,RND,SAT>",
+        "table": "fixed<18,8,TRN,WRAP,0>"
+      },
+      "ReuseFactor": 144,
+      "TableSize": 1024
+    },
+    "flatten": {
+      "Trace": false,
+      "Precision": {
+        "result": "auto"
+      }
+    },
+    "fc1": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<8,5,RND,SAT>",
+        "weight": "fixed<8,2,RND,SAT>",
+        "bias": "fixed<8,2,RND,SAT>",
+        "accum": "fixed<18,8,RND,SAT>"
+      },
+      "ReuseFactor": 144
+    },
+    "relu4": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<8,5,RND,SAT>",
+        "table": "fixed<18,8,TRN,WRAP,0>"
+      },
+      "ReuseFactor": 144,
+      "TableSize": 1024
+    },
+    "fc_out": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<8,6,RND,SAT>",
+        "weight": "fixed<8,2,RND,SAT>",
+        "bias": "fixed<8,2,RND,SAT>",
+        "accum": "fixed<18,8,RND,SAT>"
+      },
+      "ReuseFactor": 144
+    },
+    "softmax": {
+      "Trace": false,
+      "Precision": {
+        "result": "fixed<16,6>",
+        "table": "fixed<18,8,TRN,WRAP,0>",
+        "exp_table": "auto",
+        "inv_table": "auto",
+        "inv_inp": "auto",
+        "inp_norm": "auto",
+        "accum": "auto"
+      },
+      "ReuseFactor": 144,
+      "TableSize": 1024,
+      "Implementation": "stable",
+      "Skip": false
+    }
+  }
+}

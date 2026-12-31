@@ -1,0 +1,165 @@
+
+
+================================================================
+== Vitis HLS Report for 'myproject'
+================================================================
+* Date:           Fri Jan  1 00:10:21 2027
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        myproject_prj
+* Solution:       solution1
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+-----------+------------+
+    |  Clock |  Target  | Estimated | Uncertainty|
+    +--------+----------+-----------+------------+
+    |ap_clk  |  10.00 ns|  13.197 ns|     2.70 ns|
+    +--------+----------+-----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+------+-------+----------+
+    |  Latency (cycles) |  Latency (absolute) |   Interval   | Pipeline |
+    |   min   |   max   |    min   |    max   |  min |  max  |   Type   |
+    +---------+---------+----------+----------+------+-------+----------+
+    |    62666|    62732|  0.827 ms|  0.828 ms|  3138|  62722|  dataflow|
+    +---------+---------+----------+----------+------+-------+----------+
+
+    + Detail: 
+        * Instance: 
+        +------------------------------------------------------------------------+-----------------------------------------------------------------------+---------+---------+-----------+-----------+------+-------+-----------------------------------------+
+        |                                                                        |                                                                       |  Latency (cycles) |   Latency (absolute)  |   Interval   |                 Pipeline                |
+        |                                Instance                                |                                 Module                                |   min   |   max   |    min    |    max    |  min |  max  |                   Type                  |
+        +------------------------------------------------------------------------+-----------------------------------------------------------------------+---------+---------+-----------+-----------+------+-------+-----------------------------------------+
+        |conv_2d_cl_array_ap_fixed_1u_array_ap_fixed_12_5_0_0_0_8u_config2_U0    |conv_2d_cl_array_ap_fixed_1u_array_ap_fixed_12_5_0_0_0_8u_config2_s    |     3137|    62721|  41.398 us|   0.828 ms|  3137|  62721|                                       no|
+        |relu_array_ap_fixed_8u_array_ap_fixed_12_5_0_0_0_8u_relu_config3_U0     |relu_array_ap_fixed_8u_array_ap_fixed_12_5_0_0_0_8u_relu_config3_s     |      678|      678|   8.947 us|   8.947 us|   676|    676|  loop auto-rewind stp (delay=0 cycle(s))|
+        |pooling2d_cl_array_ap_fixed_8u_array_ap_fixed_12_5_0_0_0_8u_config4_U0  |pooling2d_cl_array_ap_fixed_8u_array_ap_fixed_12_5_0_0_0_8u_config4_s  |      679|      679|   8.961 us|   8.961 us|   679|    679|                                       no|
+        |conv_2d_cl_array_ap_fixed_8u_array_ap_fixed_12_5_0_0_0_12u_config5_U0   |conv_2d_cl_array_ap_fixed_8u_array_ap_fixed_12_5_0_0_0_12u_config5_s   |      677|    13859|   8.934 us|   0.183 ms|   677|  13859|                                       no|
+        |relu_array_ap_fixed_12u_array_ap_fixed_12_5_0_0_0_12u_relu_config6_U0   |relu_array_ap_fixed_12u_array_ap_fixed_12_5_0_0_0_12u_relu_config6_s   |      123|      123|   1.623 us|   1.623 us|   121|    121|  loop auto-rewind stp (delay=0 cycle(s))|
+        |pooling2d_cl_array_array_ap_fixed_12_5_0_0_0_12u_config7_U0             |pooling2d_cl_array_array_ap_fixed_12_5_0_0_0_12u_config7_s             |      124|      124|   1.636 us|   1.636 us|   124|    124|                                       no|
+        |conv_2d_cl_array_ap_fixed_12u_array_ap_fixed_12_5_0_0_0_16u_config8_U0  |conv_2d_cl_array_ap_fixed_12u_array_ap_fixed_12_5_0_0_0_16u_config8_s  |      101|     1601|   1.333 us|  21.128 us|   101|   1601|                                       no|
+        |relu_array_ap_fixed_16u_array_ap_fixed_12_5_0_0_0_16u_relu_config9_U0   |relu_array_ap_fixed_16u_array_ap_fixed_12_5_0_0_0_16u_relu_config9_s   |       11|       11|   0.145 us|   0.145 us|     9|      9|  loop auto-rewind stp (delay=0 cycle(s))|
+        |dense_array_ap_fixed_16u_array_ap_fixed_12_5_0_0_0_24u_config11_U0      |dense_array_ap_fixed_16u_array_ap_fixed_12_5_0_0_0_24u_config11_s      |       90|       91|   1.188 us|   1.201 us|    90|     91|                                       no|
+        |relu_array_ap_fixed_24u_array_ap_fixed_12_5_0_0_0_24u_relu_config12_U0  |relu_array_ap_fixed_24u_array_ap_fixed_12_5_0_0_0_24u_relu_config12_s  |        1|        1|  13.197 ns|  13.197 ns|     1|      1|                                       no|
+        |dense_array_ap_fixed_24u_array_ap_fixed_12_6_0_0_0_10u_config13_U0      |dense_array_ap_fixed_24u_array_ap_fixed_12_6_0_0_0_10u_config13_s      |       55|       56|   0.726 us|   0.739 us|    55|     56|                                       no|
+        |softmax_array_array_ap_fixed_16_6_5_3_0_10u_softmax_config14_U0         |softmax_array_array_ap_fixed_16_6_5_3_0_10u_softmax_config14_s         |       22|       22|   0.290 us|   0.290 us|    22|     22|                                       no|
+        +------------------------------------------------------------------------+-----------------------------------------------------------------------+---------+---------+-----------+-----------+------+-------+-----------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|      2|    -|
+|FIFO             |       64|    -|    1561|    846|    -|
+|Instance         |       38|   99|   28998|  58940|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|      -|    -|
+|Register         |        -|    -|       -|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |      102|   99|   30559|  59788|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |       36|   45|      28|    112|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +------------------------------------------------------------------------+-----------------------------------------------------------------------+---------+----+------+-------+-----+
+    |                                Instance                                |                                 Module                                | BRAM_18K| DSP|  FF  |  LUT  | URAM|
+    +------------------------------------------------------------------------+-----------------------------------------------------------------------+---------+----+------+-------+-----+
+    |conv_2d_cl_array_ap_fixed_12u_array_ap_fixed_12_5_0_0_0_16u_config8_U0  |conv_2d_cl_array_ap_fixed_12u_array_ap_fixed_12_5_0_0_0_16u_config8_s  |       11|  32|  7694|  15167|    0|
+    |conv_2d_cl_array_ap_fixed_1u_array_ap_fixed_12_5_0_0_0_8u_config2_U0    |conv_2d_cl_array_ap_fixed_1u_array_ap_fixed_12_5_0_0_0_8u_config2_s    |        1|   1|  1535|   3084|    0|
+    |conv_2d_cl_array_ap_fixed_8u_array_ap_fixed_12_5_0_0_0_12u_config5_U0   |conv_2d_cl_array_ap_fixed_8u_array_ap_fixed_12_5_0_0_0_12u_config5_s   |        4|  12|  4551|   8618|    0|
+    |dense_array_ap_fixed_16u_array_ap_fixed_12_5_0_0_0_24u_config11_U0      |dense_array_ap_fixed_16u_array_ap_fixed_12_5_0_0_0_24u_config11_s      |       16|  48|  8348|  19181|    0|
+    |dense_array_ap_fixed_24u_array_ap_fixed_12_6_0_0_0_10u_config13_U0      |dense_array_ap_fixed_24u_array_ap_fixed_12_6_0_0_0_10u_config13_s      |        2|   5|  1923|   4500|    0|
+    |pooling2d_cl_array_ap_fixed_8u_array_ap_fixed_12_5_0_0_0_8u_config4_U0  |pooling2d_cl_array_ap_fixed_8u_array_ap_fixed_12_5_0_0_0_8u_config4_s  |        0|   0|  1393|   2232|    0|
+    |pooling2d_cl_array_array_ap_fixed_12_5_0_0_0_12u_config7_U0             |pooling2d_cl_array_array_ap_fixed_12_5_0_0_0_12u_config7_s             |        0|   0|  1994|   3022|    0|
+    |relu_array_ap_fixed_12u_array_ap_fixed_12_5_0_0_0_12u_relu_config6_U0   |relu_array_ap_fixed_12u_array_ap_fixed_12_5_0_0_0_12u_relu_config6_s   |        0|   0|   144|    368|    0|
+    |relu_array_ap_fixed_16u_array_ap_fixed_12_5_0_0_0_16u_relu_config9_U0   |relu_array_ap_fixed_16u_array_ap_fixed_12_5_0_0_0_16u_relu_config9_s   |        0|   0|   185|    458|    0|
+    |relu_array_ap_fixed_24u_array_ap_fixed_12_5_0_0_0_24u_relu_config12_U0  |relu_array_ap_fixed_24u_array_ap_fixed_12_5_0_0_0_24u_relu_config12_s  |        0|   0|   268|    604|    0|
+    |relu_array_ap_fixed_8u_array_ap_fixed_12_5_0_0_0_8u_relu_config3_U0     |relu_array_ap_fixed_8u_array_ap_fixed_12_5_0_0_0_8u_relu_config3_s     |        0|   0|   103|    274|    0|
+    |softmax_array_array_ap_fixed_16_6_5_3_0_10u_softmax_config14_U0         |softmax_array_array_ap_fixed_16_6_5_3_0_10u_softmax_config14_s         |        4|   1|   860|   1432|    0|
+    +------------------------------------------------------------------------+-----------------------------------------------------------------------+---------+----+------+-------+-----+
+    |Total                                                                   |                                                                       |       38|  99| 28998|  58940|    0|
+    +------------------------------------------------------------------------+-----------------------------------------------------------------------+---------+----+------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    +---------------+---------+-----+----+-----+------+-----+---------+
+    |      Name     | BRAM_18K|  FF | LUT| URAM| Depth| Bits| Size:D*B|
+    +---------------+---------+-----+----+-----+------+-----+---------+
+    |layer11_out_U  |        0|   99|  68|    0|     1|  288|      288|
+    |layer12_out_U  |        0|   99|  68|    0|     1|  288|      288|
+    |layer13_out_U  |        0|   99|  68|    0|     1|  120|      120|
+    |layer2_out_U   |        6|  165|  99|    0|   676|   96|    64896|
+    |layer3_out_U   |        6|  165|  99|    0|   676|   96|    64896|
+    |layer4_out_U   |        6|  163|  92|    0|   169|   96|    16224|
+    |layer5_out_U   |        8|  158|  76|    0|   121|  144|    17424|
+    |layer6_out_U   |        8|  158|  76|    0|   121|  144|    17424|
+    |layer7_out_U   |        8|  155|  72|    0|    25|  144|     3600|
+    |layer8_out_U   |       11|  150|  64|    0|     9|  192|     1728|
+    |layer9_out_U   |       11|  150|  64|    0|     9|  192|     1728|
+    +---------------+---------+-----+----+-----+------+-----+---------+
+    |Total          |       64| 1561| 846|    0|  1809| 1800|   188616|
+    +---------------+---------+-----+----+-----+------+-----+---------+
+
+    * Expression: 
+    +--------------+----------+----+---+----+------------+------------+
+    | Variable Name| Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------+----------+----+---+----+------------+------------+
+    |ap_idle       |       and|   0|  0|   2|           1|           1|
+    +--------------+----------+----+---+----+------------+------------+
+    |Total         |          |   0|  0|   2|           1|           1|
+    +--------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    N/A
+
+    * Register: 
+    N/A
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------+-----+-----+------------+--------------+--------------+
+|      RTL Ports     | Dir | Bits|  Protocol  | Source Object|    C Type    |
++--------------------+-----+-----+------------+--------------+--------------+
+|input_image_TDATA   |   in|   16|        axis|   input_image|       pointer|
+|input_image_TVALID  |   in|    1|        axis|   input_image|       pointer|
+|input_image_TREADY  |  out|    1|        axis|   input_image|       pointer|
+|layer14_out_TDATA   |  out|  160|        axis|   layer14_out|       pointer|
+|layer14_out_TVALID  |  out|    1|        axis|   layer14_out|       pointer|
+|layer14_out_TREADY  |   in|    1|        axis|   layer14_out|       pointer|
+|ap_clk              |   in|    1|  ap_ctrl_hs|     myproject|  return value|
+|ap_rst_n            |   in|    1|  ap_ctrl_hs|     myproject|  return value|
+|ap_start            |   in|    1|  ap_ctrl_hs|     myproject|  return value|
+|ap_done             |  out|    1|  ap_ctrl_hs|     myproject|  return value|
+|ap_ready            |  out|    1|  ap_ctrl_hs|     myproject|  return value|
+|ap_idle             |  out|    1|  ap_ctrl_hs|     myproject|  return value|
++--------------------+-----+-----+------------+--------------+--------------+
+
