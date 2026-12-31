@@ -1,0 +1,19 @@
+# Python virtual environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Vivado / Vitis HLS transient logs and scratch files
+*.jou
+*.log
+*.str
+.Xil/
+*.backup.log
+*.backup.jou
