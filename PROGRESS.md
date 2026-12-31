@@ -31,7 +31,7 @@
 - [x] Cache MNIST locally in `data/mnist.npz` (gitignored) for reproducible offline/sandbox runs
 - [x] Initialize Git repository (`main`) with `.gitignore` and `README.md`
 - [x] Set up `PROGRESS.md` and `AGENTS.md` auto-update workspace rule
-- [ ] Publish repository `mnist-cnn-fpga-hls4ml` to GitHub
+- [x] Publish repository `mnist-cnn-fpga-hls4ml` to GitHub
 
 ### Task 1 — Train a CNN in Python (`task1_train_cnn.py`)
 - [x] Build compact 6,430-parameter CNN (`Conv2D(8)->Pool->Conv2D(12)->Pool->Conv2D(16)->Dense(24)->Dense(10)`, all layers `< 4,096` weights, explicit `Activation` layers)
