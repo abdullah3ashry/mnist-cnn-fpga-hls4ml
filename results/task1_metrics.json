@@ -1,0 +1,324 @@
+{
+  "seed": 42,
+  "dataset": {
+    "name": "MNIST",
+    "train_samples": 54000,
+    "val_samples": 6000,
+    "test_samples": 10000,
+    "input_shape": [
+      28,
+      28,
+      1
+    ],
+    "preprocessing": "Cast to float32 and divide by 255.0 to range [0.0, 1.0]",
+    "split_method": "Stratified 90/10 split of official 60,000 train set (random_state=42); official 10,000 test set untouched"
+  },
+  "architecture": {
+    "model_name": "mnist_fpga_cnn",
+    "total_params": 6430,
+    "trainable_params": 6430,
+    "non_trainable_params": 0,
+    "fp32_parameter_bytes": 25720,
+    "fp32_parameter_kb": 25.1172,
+    "keras_file_bytes": 132191,
+    "h5_file_bytes": 131800,
+    "layers": [
+      {
+        "name": "conv1",
+        "type": "Conv2D",
+        "output_shape": [
+          null,
+          26,
+          26,
+          8
+        ],
+        "param_count": 80,
+        "weight_count": 72,
+        "bias_count": 8
+      },
+      {
+        "name": "relu1",
+        "type": "Activation",
+        "output_shape": [
+          null,
+          26,
+          26,
+          8
+        ],
+        "param_count": 0,
+        "weight_count": 0,
+        "bias_count": 0
+      },
+      {
+        "name": "pool1",
+        "type": "MaxPooling2D",
+        "output_shape": [
+          null,
+          13,
+          13,
+          8
+        ],
+        "param_count": 0,
+        "weight_count": 0,
+        "bias_count": 0
+      },
+      {
+        "name": "conv2",
+        "type": "Conv2D",
+        "output_shape": [
+          null,
+          11,
+          11,
+          12
+        ],
+        "param_count": 876,
+        "weight_count": 864,
+        "bias_count": 12
+      },
+      {
+        "name": "relu2",
+        "type": "Activation",
+        "output_shape": [
+          null,
+          11,
+          11,
+          12
+        ],
+        "param_count": 0,
+        "weight_count": 0,
+        "bias_count": 0
+      },
+      {
+        "name": "pool2",
+        "type": "MaxPooling2D",
+        "output_shape": [
+          null,
+          5,
+          5,
+          12
+        ],
+        "param_count": 0,
+        "weight_count": 0,
+        "bias_count": 0
+      },
+      {
+        "name": "conv3",
+        "type": "Conv2D",
+        "output_shape": [
+          null,
+          3,
+          3,
+          16
+        ],
+        "param_count": 1744,
+        "weight_count": 1728,
+        "bias_count": 16
+      },
+      {
+        "name": "relu3",
+        "type": "Activation",
+        "output_shape": [
+          null,
+          3,
+          3,
+          16
+        ],
+        "param_count": 0,
+        "weight_count": 0,
+        "bias_count": 0
+      },
+      {
+        "name": "flatten",
+        "type": "Flatten",
+        "output_shape": [
+          null,
+          144
+        ],
+        "param_count": 0,
+        "weight_count": 0,
+        "bias_count": 0
+      },
+      {
+        "name": "fc1",
+        "type": "Dense",
+        "output_shape": [
+          null,
+          24
+        ],
+        "param_count": 3480,
+        "weight_count": 3456,
+        "bias_count": 24
+      },
+      {
+        "name": "relu4",
+        "type": "Activation",
+        "output_shape": [
+          null,
+          24
+        ],
+        "param_count": 0,
+        "weight_count": 0,
+        "bias_count": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Dense",
+        "output_shape": [
+          null,
+          10
+        ],
+        "param_count": 250,
+        "weight_count": 240,
+        "bias_count": 10
+      },
+      {
+        "name": "softmax",
+        "type": "Activation",
+        "output_shape": [
+          null,
+          10
+        ],
+        "param_count": 0,
+        "weight_count": 0,
+        "bias_count": 0
+      }
+    ]
+  },
+  "training_config": {
+    "framework": "TensorFlow 2.22.1 / Keras 3.16.0",
+    "optimizer": "Adam",
+    "initial_learning_rate": 0.001,
+    "lr_schedule": "ReduceLROnPlateau(monitor='val_loss', factor=0.5, patience=3, min_lr=1e-5)",
+    "loss": "SparseCategoricalCrossentropy",
+    "l2_weight_decay": 0.0001,
+    "epochs": 20,
+    "batch_size": 128,
+    "best_epoch_by_val_acc": 20
+  },
+  "evaluation": {
+    "train": {
+      "loss": 0.03843499347567558,
+      "accuracy": 0.9935926198959351
+    },
+    "validation": {
+      "loss": 0.07333637028932571,
+      "accuracy": 0.984333336353302
+    },
+    "test": {
+      "loss": 0.051595527678728104,
+      "accuracy": 0.9879999756813049
+    }
+  },
+  "history": {
+    "accuracy": [
+      0.8341851830482483,
+      0.953425943851471,
+      0.9661296010017395,
+      0.9723518490791321,
+      0.9761296510696411,
+      0.9787036776542664,
+      0.9804629683494568,
+      0.9818888902664185,
+      0.9833148121833801,
+      0.9841851592063904,
+      0.9852963089942932,
+      0.9866666793823242,
+      0.9877407550811768,
+      0.9882407188415527,
+      0.9892222285270691,
+      0.9897778034210205,
+      0.9902963042259216,
+      0.9906851649284363,
+      0.9909999966621399,
+      0.9928703904151917
+    ],
+    "loss": [
+      0.5453053116798401,
+      0.16307125985622406,
+      0.1205417662858963,
+      0.10119267553091049,
+      0.08978527039289474,
+      0.08211119472980499,
+      0.07632417976856232,
+      0.07163909822702408,
+      0.06759290397167206,
+      0.06414869427680969,
+      0.0611482597887516,
+      0.05843348801136017,
+      0.05601419508457184,
+      0.05401173233985901,
+      0.05188892409205437,
+      0.05025969445705414,
+      0.04865024983882904,
+      0.047430552542209625,
+      0.046314314007759094,
+      0.041680943220853806
+    ],
+    "val_accuracy": [
+      0.940833330154419,
+      0.9639999866485596,
+      0.971833348274231,
+      0.9745000004768372,
+      0.9761666655540466,
+      0.9785000085830688,
+      0.9793333411216736,
+      0.9801666736602783,
+      0.9806666374206543,
+      0.9823333621025085,
+      0.9821666479110718,
+      0.9818333387374878,
+      0.9823333621025085,
+      0.9828333258628845,
+      0.9833333492279053,
+      0.9836666584014893,
+      0.9829999804496765,
+      0.9835000038146973,
+      0.98416668176651,
+      0.984333336353302
+    ],
+    "val_loss": [
+      0.21454468369483948,
+      0.13901743292808533,
+      0.11361867189407349,
+      0.10090291500091553,
+      0.09380894154310226,
+      0.08882137387990952,
+      0.08593776077032089,
+      0.08391960710287094,
+      0.08321057260036469,
+      0.08201667666435242,
+      0.08109891414642334,
+      0.08058729767799377,
+      0.07985863089561462,
+      0.078883096575737,
+      0.0785256028175354,
+      0.07743533700704575,
+      0.07792185992002487,
+      0.07851417362689972,
+      0.07962574809789658,
+      0.07333637773990631
+    ],
+    "learning_rate": [
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0005000000237487257
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "target_fpga_part": "xc7z020clg400-1",
+  "hls_backend": "Vitis",
+  "primary_precision": {
+    "weights_and_biases": "ap_fixed<8, 2>",
+    "hidden_activations": "ap_fixed<8, 5>",
+    "input_image": "ap_fixed<8, 2>",
+    "output_logits": "ap_fixed<8, 6>",
+    "accumulator": "ap_fixed<24, 10>"
+  },
+  "layer_precision_map": {
+    "input_image": {
+      "Result": "ap_fixed<8, 2>"
+    },
+    "conv1": {
+      "weight": "ap_fixed<8, 2>",
+      "bias": "ap_fixed<8, 2>"
+    },
+    "relu1": {
+      "Result": "ap_fixed<8, 5>"
+    },
+    "conv2": {
+      "weight": "ap_fixed<8, 2>",
+      "bias": "ap_fixed<8, 2>"
+    },
+    "relu2": {
+      "Result": "ap_fixed<8, 5>"
+    },
+    "conv3": {
+      "weight": "ap_fixed<8, 2>",
+      "bias": "ap_fixed<8, 2>"
+    },
+    "relu3": {
+      "Result": "ap_fixed<8, 5>"
+    },
+    "fc1": {
+      "weight": "ap_fixed<8, 2>",
+      "bias": "ap_fixed<8, 2>"
+    },
+    "relu4": {
+      "Result": "ap_fixed<8, 5>"
+    },
+    "fc_out": {
+      "weight": "ap_fixed<8, 2>",
+      "bias": "ap_fixed<8, 2>",
+      "Result": "ap_fixed<8, 6>"
+    },
+    "softmax": {
+      "Result": "ap_fixed<16, 6>"
+    }
+  }
+}

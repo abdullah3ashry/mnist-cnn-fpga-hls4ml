@@ -13,6 +13,12 @@ import os
 import random
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
+MODELS_DIR = BASE_DIR / "models"
+RESULTS_DIR = BASE_DIR / "results"
+CACHE_DIR = BASE_DIR / ".cache" / "matplotlib"
+CACHE_DIR.mkdir(parents=True, exist_ok=True)
+os.environ.setdefault("MPLCONFIGDIR", str(CACHE_DIR))
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 
 import matplotlib
@@ -31,7 +37,6 @@ BATCH_SIZE = 128
 INITIAL_LR = 1e-3
 L2_WEIGHT_DECAY = 1e-4
 
-BASE_DIR = Path(__file__).resolve().parent
 MODELS_DIR = BASE_DIR / "models"
 RESULTS_DIR = BASE_DIR / "results"
 
@@ -52,7 +57,13 @@ def load_and_preprocess_mnist(
     tuple[np.ndarray, np.ndarray],
 ]:
     """Load MNIST, normalize to [0, 1] float32, and create a stratified 54k/6k/10k split."""
-    (x_train_full, y_train_full), (x_test, y_test) = keras.datasets.mnist.load_data()
+    local_mnist = BASE_DIR / "data" / "mnist.npz"
+    if local_mnist.exists():
+        with np.load(local_mnist) as f:
+            x_train_full, y_train_full = f["x_train"], f["y_train"]
+            x_test, y_test = f["x_test"], f["y_test"]
+    else:
+        (x_train_full, y_train_full), (x_test, y_test) = keras.datasets.mnist.load_data()
 
     x_train_full = (x_train_full.astype(np.float32) / 255.0)[..., np.newaxis]
     x_test = (x_test.astype(np.float32) / 255.0)[..., np.newaxis]
