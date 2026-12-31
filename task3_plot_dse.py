@@ -69,7 +69,7 @@ def plot_reuse_factor_sweep(records: list[dict], out_path: Path) -> None:
             and abs(r["clock_ns"] - 10.0) < 1e-6
             and r["strategy"] == "Resource"
             and r["conv_impl"] == "LineBuffer"
-            and not r["exp_name"].startswith("balanced_")
+            and not r["exp_name"].startswith(("balanced_", "optimal_"))
         ],
         key=lambda r: r["reuse_factor"],
     )
@@ -163,7 +163,7 @@ def plot_precision_sweep(records: list[dict], out_path: Path) -> None:
             and abs(r["clock_ns"] - 10.0) < 1e-6
             and r["strategy"] == "Resource"
             and r["conv_impl"] == "LineBuffer"
-            and not r["exp_name"].startswith("balanced_")
+            and not r["exp_name"].startswith(("balanced_", "optimal_"))
         ],
         key=lambda r: r["bit_width"],
     )
@@ -267,7 +267,7 @@ def plot_clock_sweep(records: list[dict], out_path: Path) -> None:
             and r["reuse_factor"] == 72
             and r["strategy"] == "Resource"
             and r["conv_impl"] == "LineBuffer"
-            and not r["exp_name"].startswith("balanced_")
+            and not r["exp_name"].startswith(("balanced_", "optimal_"))
         ],
         key=lambda r: r["clock_ns"],
     )
@@ -330,15 +330,23 @@ def plot_clock_sweep(records: list[dict], out_path: Path) -> None:
 
 
 def plot_strategy_conv_comparison(records: list[dict], out_path: Path) -> None:
-    target_names = ["rf36_fixed8_clk10", "rf72_fixed8_clk10", "rf72_fixed8_clk10_res_enc", "balanced_rf_fixed8_clk10"]
+    target_names = [
+        "rf72_fixed8_clk10",
+        "rf144_fixed8_clk10",
+        "balanced_rf_fixed8_clk10",
+        "optimal_balanced_fixed8_clk15",
+    ]
     rows = [r for name in target_names for r in records if r["exp_name"] == name]
     if not rows:
         return
 
-    labels = [
-        f"{r['strategy']}\n{r['conv_impl']}\n({'Balanced RF' if r['exp_name'].startswith('balanced_') else 'RF=' + str(r['reuse_factor'])})"
-        for r in rows
-    ]
+    label_map = {
+        "rf72_fixed8_clk10": "Uniform\nRF=72 (10ns)",
+        "rf144_fixed8_clk10": "Uniform\nRF=144 (10ns)",
+        "balanced_rf_fixed8_clk10": "Balanced RF\n(10ns)",
+        "optimal_balanced_fixed8_clk15": "Optimal Balanced\n(15ns)",
+    }
+    labels = [label_map.get(r["exp_name"], r["exp_name"]) for r in rows]
     x = np.arange(len(rows))
 
     fig, (ax_res, ax_perf) = plt.subplots(1, 2, figsize=(13, 4.8), dpi=160)
@@ -361,7 +369,7 @@ def plot_strategy_conv_comparison(records: list[dict], out_path: Path) -> None:
     bars_l = ax_perf.bar(x - 0.18, lat_us, 0.36, color="#2b5c8f", label="Worst Latency (us)")
     ax_perf.set_xticks(x)
     ax_perf.set_xticklabels(labels, fontsize=8.5)
-    ax_perf.set_ylim(0, max(lat_us) * 1.15)
+    ax_perf.set_ylim(0, max(lat_us) * 1.24)
     ax_perf.set_ylabel("Worst Latency (us, HLS est.)", color="#2b5c8f")
     ax_perf.tick_params(axis="y", labelcolor="#2b5c8f")
     ax_perf.grid(axis="y", linestyle="--", alpha=0.4)
@@ -369,17 +377,17 @@ def plot_strategy_conv_comparison(records: list[dict], out_path: Path) -> None:
         ax_perf.text(b.get_x() + b.get_width() / 2, val + 12, f"{val:.0f}us", ha="center", va="bottom", fontsize=7.5, color="#2b5c8f")
     ax_p2 = ax_perf.twinx()
     bars_f = ax_p2.bar(x + 0.18, fps, 0.36, color="#d95f02", alpha=0.85, label="Throughput (FPS)")
-    ax_p2.set_ylim(0, max(fps) * 1.15)
+    ax_p2.set_ylim(0, max(fps) * 1.24)
     ax_p2.set_ylabel("Throughput (FPS, HLS est.)", color="#d95f02")
     ax_p2.tick_params(axis="y", labelcolor="#d95f02")
     for b, val in zip(bars_f, fps):
         ax_p2.text(b.get_x() + b.get_width() / 2, val + 140, f"{val:,.0f}", ha="center", va="bottom", fontsize=7.5, color="#a04000")
     l1, lb1 = ax_perf.get_legend_handles_labels()
     l2, lb2 = ax_p2.get_legend_handles_labels()
-    ax_perf.legend(l1 + l2, lb1 + lb2, fontsize=8, loc="upper left")
+    ax_perf.legend(l1 + l2, lb1 + lb2, fontsize=8, loc="upper center", ncol=2)
     ax_perf.set_title("(b) Latency & Throughput by Strategy & ConvImplementation")
 
-    fig.suptitle("Task 3 Sweep D: ConvImplementation & Per-Layer Balanced RF Comparison (Fixed-8, 10 ns, HLS Estimates)", fontsize=12.5, fontweight="bold")
+    fig.suptitle("Task 3 Sweep D: Uniform vs. Per-Layer Dataflow-Balanced RF (Fixed-8, HLS Estimates)", fontsize=12.5, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(out_path, bbox_inches="tight")
     plt.close(fig)
@@ -435,8 +443,8 @@ def plot_pareto_decision_map(records: list[dict], pareto_names: list[str], out_p
             zorder=5,
         )
     ax_par.axvline(100.0, color="#c0392b", linestyle="--", linewidth=1.3)
-    ax_par.axvspan(75, 100.0, color="#2ecc71", alpha=0.07)
-    ax_par.set_xlim(80, 145)
+    ax_par.axvspan(70, 100.0, color="#2ecc71", alpha=0.07)
+    ax_par.set_xlim(72, 145)
     ax_par.set_ylim(50, 980)
     pareto_offsets = {
         "rf144_fixed8_clk10": (-12, -32),
@@ -446,6 +454,7 @@ def plot_pareto_decision_map(records: list[dict], pareto_names: list[str], out_p
         "rf72_fixed8_clk15": (-45, 22),
         "rf72_fixed8_clk5": (6, 8),
         "balanced_rf_fixed8_clk10": (8, 8),
+        "optimal_balanced_fixed8_clk15": (-18, 22),
         "rf36_fixed8_clk10": (6, 8),
         "rf24_fixed8_clk10": (-50, 12),
         "rf72_fixed12_clk10": (6, -18),
@@ -484,7 +493,8 @@ def plot_pareto_decision_map(records: list[dict], pareto_names: list[str], out_p
     ax_acc.set_xlim(600, 9800)
     ax_acc.set_ylim(94.6, 99.6)
     acc_offsets = {
-        "balanced_rf_fixed8_clk10": (-110, -24),
+        "balanced_rf_fixed8_clk10": (-70, 22),
+        "optimal_balanced_fixed8_clk15": (-55, -42),
         "rf24_fixed8_clk10": (24, 14),
         "rf36_fixed8_clk10": (-18, 16),
         "rf72_fixed6_clk10": (12, 4),
@@ -566,21 +576,25 @@ def plot_pareto_decision_map(records: list[dict], pareto_names: list[str], out_p
 
 
 def inspect_baseline_hls_code() -> dict:
-    """Gather factual line counts & top-level interface details from baseline generated C++ & RTL."""
-    base_dir = HLS_PRJ_ROOT / "rf72_fixed8_clk10"
-    myprj_cpp = base_dir / "firmware" / "myproject.cpp"
-    params_h = base_dir / "firmware" / "parameters.h"
-    defines_h = base_dir / "firmware" / "defines.h"
-    rtl_dir = RESULTS_TASK3_DIR / "rtl_baseline"
-
+    """Gather factual line counts & top-level interface details from baseline & optimal generated C++ & RTL."""
     info: dict = {}
-    for label, p in (("myproject_cpp", myprj_cpp), ("parameters_h", params_h), ("defines_h", defines_h)):
-        if p.is_file():
-            lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
-            info[label] = {"lines": len(lines), "path": str(p)}
-    if rtl_dir.is_dir():
-        v_files = sorted(f.name for f in rtl_dir.glob("*.v"))
-        info["verilog_files"] = v_files
+    for prefix, dir_name, rtl_name in (
+        ("baseline", "rf72_fixed8_clk10", "rtl_baseline"),
+        ("optimal", "optimal_balanced_fixed8_clk15", "rtl_optimal"),
+    ):
+        base_dir = HLS_PRJ_ROOT / dir_name
+        sub: dict = {}
+        for label, p in (
+            ("myproject_cpp", base_dir / "firmware" / "myproject.cpp"),
+            ("parameters_h", base_dir / "firmware" / "parameters.h"),
+            ("defines_h", base_dir / "firmware" / "defines.h"),
+        ):
+            if p.is_file():
+                sub[label] = {"lines": len(p.read_text(encoding="utf-8", errors="replace").splitlines()), "path": str(p)}
+        rtl_dir = RESULTS_TASK3_DIR / rtl_name
+        if rtl_dir.is_dir():
+            sub["verilog_files"] = sorted(f.name for f in rtl_dir.glob("*.v"))
+        info[prefix] = sub
     return info
 
 
@@ -644,17 +658,25 @@ def write_decision_guide(records: list[dict], pareto_names: list[str], code_info
         "3. **Target Clock Period (`ClockPeriod`):** Tightening the clock target (e.g., `5 ns` / 200 MHz) can fail timing closure or inflate FF/LUT pipelining, while `10 ns` (100 MHz) or `7.5 ns` achieves reliable positive slack on Zynq-7020 (see `fig3_clock_period_sweep.png`).",
         "4. **`Strategy` & `ConvImplementation`:** `Resource` + `LineBuffer` is tailored for streaming CNNs on mid-size FPGAs like Zynq-7020, whereas `Encoded` or `Latency` shifts buffering/unrolling trade-offs (see `fig4_strategy_conv_comparison.png`).",
         "",
-        "## 4. Generated HLS C++ & Verilog RTL Inspection (`rf72_fixed8_clk10` Baseline)",
+        "## 4. Generated HLS C++ & Verilog RTL Inspection (`rf72_fixed8_clk10` & `optimal_balanced_fixed8_clk15`)",
         "",
     ]
-    if "myproject_cpp" in code_info:
-        lines.append(f"- `myproject.cpp`: `{code_info['myproject_cpp']['lines']}` lines (top-level `hls::stream` dataflow pipeline connecting `conv2d_cl`, `relu`, `pooling2d_cl`, `dense`, and `softmax`).")
-    if "parameters_h" in code_info:
-        lines.append(f"- `parameters.h`: `{code_info['parameters_h']['lines']}` lines (per-layer compile-time `conv2d_config`, `pooling2d_config`, `dense_config`, `reuse_factor`, `n_filt`, and `LineBuffer` traits).")
-    if "defines_h" in code_info:
-        lines.append(f"- `defines.h`: `{code_info['defines_h']['lines']}` lines (exact `ap_fixed<W,I,AP_RND,AP_SAT>` typedefs per layer).")
-    if "verilog_files" in code_info:
-        lines.append(f"- Generated Verilog RTL (`results/task3/rtl_baseline/`): `{len(code_info['verilog_files'])}` `.v` files (top module: `myproject.v`).")
+    for title, key, rtl_sub in (
+        ("Baseline (`rf72_fixed8_clk10`)", "baseline", "results/task3/rtl_baseline/"),
+        ("Final Recommended (`optimal_balanced_fixed8_clk15`)", "optimal", "results/task3/rtl_optimal/"),
+    ):
+        sub = code_info.get(key, {})
+        if sub:
+            lines.append(f"### {title}")
+            if "myproject_cpp" in sub:
+                lines.append(f"- `myproject.cpp`: `{sub['myproject_cpp']['lines']}` lines (top-level `hls::stream` dataflow pipeline connecting `conv2d_cl`, `relu`, `pooling2d_cl`, `dense`, and `softmax`).")
+            if "parameters_h" in sub:
+                lines.append(f"- `parameters.h`: `{sub['parameters_h']['lines']}` lines (per-layer compile-time `conv2d_config`, `pooling2d_config`, `dense_config`, `reuse_factor`, `n_filt`, and `LineBuffer` traits).")
+            if "defines_h" in sub:
+                lines.append(f"- `defines.h`: `{sub['defines_h']['lines']}` lines (exact `ap_fixed<W,I,AP_RND,AP_SAT>` typedefs per layer).")
+            if "verilog_files" in sub:
+                lines.append(f"- Generated Verilog RTL (`{rtl_sub}`): `{len(sub['verilog_files'])}` `.v` files (top module: `myproject.v`).")
+            lines.append("")
 
     (RESULTS_TASK3_DIR / "task3_decision_guide.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

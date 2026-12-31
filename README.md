@@ -10,7 +10,8 @@
 
 - **Task 1 (CNN Training in Python):** Complete
 - **Task 2 (Fixed-Point Quantization & Evaluation):** Complete
-- **Task 3 (`hls4ml` Conversion, Simulation, & Vitis HLS Synthesis):** Complete (14-point multi-variable DSE + decision plots)
+- **Task 3 (`hls4ml` Conversion, Simulation, & Vitis HLS Synthesis):** Complete (15-point multi-variable DSE + optimal balanced configuration)
+- **Technical Report:** Complete ([CIE452_Technical_Report_MNIST_FPGA_hls4ml.pdf](CIE452_Technical_Report_MNIST_FPGA_hls4ml.pdf) & [REPORT.md](REPORT.md))
 
 ---
 
@@ -89,8 +90,8 @@ Using dynamic ranges measured on the 1,000-image calibration subset (`|w| <= 0.7
 - **Baseline (`rf72_fixed8_clk10`):** `98.80%` HLS C++ accuracy (1,000 imgs), `98.00%` / `100%` FP32 agreement in Vitis `csim` (100 imgs), `62,730` cycles (`824.3 us`), `1,213 FPS`, `52,110` LUT (`97.95%`), `22,377` FF (`21.03%`), `1` DSP (`0.45%`), `75` BRAM18K (`26.79%`), `76` Verilog `.v` RTL files.
 - **Minimum Area (`rf144_fixed8_clk10`):** `86.84%` LUT (`46,198`), `22.86%` BRAM (`64`), `98.80%` C++ accuracy, `825.2 us` latency.
 - **Timing Closed (`rf72_fixed8_clk15`):** `+1.80 ns` slack (`13.20 / 15.0 ns`), `96.57%` LUT, `98.80%` C++ accuracy.
-- **Per-Layer Dataflow-Balanced (`balanced_rf_fixed8_clk10`):** `9,530` cycles (`113.5 us`, **7.3× speedup**), `8,924 FPS`, `11.91 ns` est. clock, `53,390` LUT (`100.36%`).
-- See [results/task3/task3_decision_guide.md](results/task3/task3_decision_guide.md) and `results/task3/fig1..fig5_*.png` for full sweep charts.
+- **Final Recommended Winner (`optimal_balanced_fixed8_clk15`):** Per-layer balanced RF (`conv1=9, conv2=36, conv3=216, fc1=432, fc_out=120`), Fixed-8, `15.0 ns` clock — `98.80%` C++ acc (1k imgs), `13,550` cycles (`174.0 us`, **4.74× faster**), `5,843 FPS` (**4.82× throughput**), `+2.16 ns` positive timing slack (`77.89 MHz`), `45,954` LUT (`86.38%`), `19,083` FF (`17.94%`), `1` DSP (`0.45%`), `63` BRAM18K (`22.50%`), `79` Verilog `.v` RTL files.
+- See [REPORT.md](REPORT.md), [CIE452_Technical_Report_MNIST_FPGA_hls4ml.pdf](CIE452_Technical_Report_MNIST_FPGA_hls4ml.pdf), [results/task3/task3_decision_guide.md](results/task3/task3_decision_guide.md), and `results/task3/fig1..fig5_*.png`.
 
 ---
 
@@ -98,6 +99,9 @@ Using dynamic ranges measured on the 1,000-image calibration subset (`|w| <= 0.7
 
 ```text
 ├── CIE452_Assignment_FPGA_HLS_hls4ml.pdf   # Assignment specification
+├── CIE452_Technical_Report_MNIST_FPGA_hls4ml.pdf  # Final 6-page technical report (PDF)
+├── REPORT.md                               # Final technical report (Markdown)
+├── generate_report_pdf.py                  # Reproducible PDF report generator
 ├── AGENTS.md                               # Workspace rule (auto-maintains PROGRESS.md)
 ├── PROGRESS.md                             # Session handoff tracker & verified metrics
 ├── README.md                               # Project overview & reproduction guide
@@ -126,5 +130,6 @@ Using dynamic ranges measured on the 1,000-image calibration subset (`|w| <= 0.7
         ├── fig1..fig5_*.png                # Decision plots (RF, Precision, Clock, Strategy, Pareto)
         ├── reports/                        # Per-run csynth.rpt/.xml, csim logs, hls_config.json
         ├── rtl_baseline/                   # Clean Verilog RTL for rf72_fixed8_clk10 (76 .v files)
-        └── rtl_balanced/                   # Clean Verilog RTL for balanced_rf_fixed8_clk10
+        ├── rtl_balanced/                   # Clean Verilog RTL for balanced_rf_fixed8_clk10
+        └── rtl_optimal/                    # Clean Verilog RTL for optimal_balanced_fixed8_clk15 (79 .v files)
 ```

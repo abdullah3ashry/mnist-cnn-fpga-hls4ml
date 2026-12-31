@@ -123,6 +123,14 @@ BALANCED_RF_MAP: dict[str, int] = {
     "fc_out": 48,
 }
 
+OPTIMAL_BALANCED_RF_MAP: dict[str, int] = {
+    "conv1": 9,
+    "conv2": 36,
+    "conv3": 216,
+    "fc1": 432,
+    "fc_out": 120,
+}
+
 
 EXPERIMENTS: list[ExperimentSpec] = [
     # Baseline anchor (shared across ReuseFactor, Precision, Clock, and Strategy/Conv sweeps)
@@ -144,6 +152,7 @@ EXPERIMENTS: list[ExperimentSpec] = [
     # Sweep D: Strategy / ConvImplementation / Dataflow-Balanced Per-Layer RF (at Fixed-8, 10 ns)
     ExperimentSpec("rf72_fixed8_clk10_res_enc", "Strategy / ConvImpl", 72, PREC_FIXED_8, 10.0, "Resource", "Encoded", True),
     ExperimentSpec("balanced_rf_fixed8_clk10", "Strategy / ConvImpl", 72, PREC_FIXED_8, 10.0, "Resource", "LineBuffer", True, BALANCED_RF_MAP),
+    ExperimentSpec("optimal_balanced_fixed8_clk15", "Optimal / Strategy", 72, PREC_FIXED_8, 15.0, "Resource", "LineBuffer", True, OPTIMAL_BALANCED_RF_MAP),
 ]
 
 
@@ -784,11 +793,13 @@ def main() -> None:
         ordered_records = [existing_by_name[s.exp_name] for s in EXPERIMENTS if s.exp_name in existing_by_name]
         save_dse_tables(ordered_records)
 
-    # Archive clean Verilog RTL for baseline and balanced configs
+    # Archive clean Verilog RTL for baseline, balanced, and optimal configs
     if existing_by_name.get("rf72_fixed8_clk10", {}).get("status") == "success":
         copy_clean_rtl("rf72_fixed8_clk10", RESULTS_TASK3_DIR / "rtl_baseline")
     if existing_by_name.get("balanced_rf_fixed8_clk10", {}).get("status") == "success":
         copy_clean_rtl("balanced_rf_fixed8_clk10", RESULTS_TASK3_DIR / "rtl_balanced")
+    if existing_by_name.get("optimal_balanced_fixed8_clk15", {}).get("status") == "success":
+        copy_clean_rtl("optimal_balanced_fixed8_clk15", RESULTS_TASK3_DIR / "rtl_optimal")
 
     print("\n=== Task 3 DSE Run Complete ===")
     print(f"Saved results to {RESULTS_TASK3_DIR / 'dse_results.json'} and {RESULTS_TASK3_DIR / 'dse_results.csv'}")

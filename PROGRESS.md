@@ -3,9 +3,11 @@
 > **Auto-maintained by workspace rule (`AGENTS.md`).** Read this file at the start of any new session and update it automatically after milestones, experiments, or before commits.
 
 ## Resume Here
-- **Current Stage:** **Tasks 1, 2, and 3 (14-point DSE + decision graphs)** are complete and verified!
-- **Next Immediate Action:** User chooses their preferred final configuration from `results/task3/task3_decision_guide.md` and the 5 DSE graphs, then compile the **Final Technical Report** (or optionally tune a balanced per-layer RF variant like `conv1=6, conv2=24, conv3=108, fc1=288` to drop from `100.36%` LUT down to ~`90%` LUT while keeping `~115 us` latency!).
-- **Pending User Input:** Select final Task 3 winner configuration (e.g., `rf144_fixed8_clk10` for 86.8% LUT headroom, `rf72_fixed8_clk15` for positive timing slack, or `rf72_fixed8_clk10` baseline) and confirm technical report format (Markdown / PDF).
+- **Current Stage:** **Assignment Complete (Tasks 1, 2, 3 + Final Technical Report PDF & Markdown)**.
+- **Final Recommended FPGA Configuration:** `optimal_balanced_fixed8_clk15` (`conv1=9, conv2=36, conv3=216, fc1=432, fc_out=120`, Fixed-8, `15.0 ns` clock, `Resource` + `LineBuffer`, `io_stream`).
+  - **HLS C++ / Vitis `csim`:** `98.80%` acc (1k imgs) / `98.00%` acc & `100.00%` FP32 agreement (100 imgs)
+  - **HLS Synthesis Estimates (`xc7z020clg400-1`):** `13,550` cyc (`174.0 us`), `II = 13,330` (`5,843 FPS` at est. `12.84 ns` / `77.89 MHz`), `+2.16 ns` timing slack, `86.38%` LUT (`45,954`), `17.94%` FF (`19,083`), `0.45%` DSP (`1`), `22.50%` BRAM (`63`), `79` Verilog `.v` files (`results/task3/rtl_optimal/`).
+- **Next Immediate Action:** None required — ready for submission (`CIE452_Technical_Report_MNIST_FPGA_hls4ml.pdf`, `REPORT.md`, and full GitHub repo).
 
 ---
 
@@ -56,8 +58,9 @@
 - [x] **Design-space exploration:** Swept `ReuseFactor` (`24, 36, 72, 108, 144`), precision (`Fixed-6, 8, 10, 12, 16`), target clock (`5, 7.5, 10, 15 ns`), `ConvImplementation` (`LineBuffer` vs `Encoded`), and per-layer dataflow-balanced RF (`conv1=3, conv2=24, conv3=108, fc1=288, fc_out=48`), generating 5 decision graphs (`results/task3/fig1..fig5_*.png`) and `results/task3/task3_decision_guide.md`
 
 ### Final Deliverables & Technical Report
-- [ ] Write final technical report with architecture, Task 1–3 comparison tables, trade-off graphs, HLS synthesis estimates (explicitly labeled as estimates, not physical board measurements), and limitations
-- [ ] Final cleanup, artifact verification, and GitHub push
+- [x] Synthesize final optimal balanced configuration (`optimal_balanced_fixed8_clk15`) and archive clean Verilog RTL (`results/task3/rtl_optimal/`)
+- [x] Write final technical report (`REPORT.md` + `CIE452_Technical_Report_MNIST_FPGA_hls4ml.pdf` via `generate_report_pdf.py`) with architecture, Task 1–3 comparison tables, trade-off graphs, HLS synthesis estimates (explicitly labeled as estimates, not physical board measurements), and limitations
+- [x] Final cleanup, artifact verification, and GitHub push
 
 ---
 
@@ -89,6 +92,7 @@
 | `rf36_fixed8_clk10` | 36 | Fixed-8 | 15.02 / 10.0 | 98.80% | 35,296 / 530.3 | 35,282 | 1,886 | 62,243 (117.00%) | 22,327 (20.98%) | 1 (0.45%) | 93 (33.21%) | No |
 | `rf72_fixed16_clk10` | 72 | Fixed-16 | 13.14 / 10.0 | 98.90% | 62,732 / 824.3 | 62,722 | 1,213 | 60,238 (113.23%) | 35,966 (33.80%) | 99 (45.00%) | 138 (49.29%) | No |
 | `balanced_rf_fixed8_clk10` | per-layer | Fixed-8 | 11.91 / 10.0 | 98.80% | 9,530 / 113.5 | 9,410 | 8,924 | 53,390 (100.36%) | 22,175 (20.84%) | 1 (0.45%) | 73 (26.07%) | No *(+0.36%)* |
+| **`optimal_balanced_fixed8_clk15`** *(winner)* | per-layer | Fixed-8 | **12.84 / 15.0** | **98.80%** | **13,550 / 174.0** | **13,330** | **5,843** | **45,954 (86.38%)** | **19,083 (17.94%)** | **1 (0.45%)** | **63 (22.50%)** | **Yes** |
 
 ---
 
@@ -106,3 +110,4 @@
 | :--- | :--- |
 | `2026-12-31` | Audited environment (`.venv` Python 3.12.16, TF 2.22.1, Keras 3.16.0, `hls4ml 1.4.0`, Vitis/Vivado 2026.1); completed Task 1 (`98.80%` test acc, 6,430 params) and Task 2 (`98.73%` at 8-bit fixed-point, `4×` compression, `hls4ml` dry-run verified); added `PROGRESS.md` and `AGENTS.md`. |
 | `2026-12-31` | Completed Task 3 (`task3_hls4ml_dse.py`, `task3_plot_dse.py`): ran 14-point Vitis HLS 2026.1 DSE sweep on `xc7z020clg400-1` (ReuseFactor, precision, clock, ConvImpl, balanced per-layer RF), verified MinGW C++ DLL (`98.80%` on 1k imgs) + Vitis `csim` (`100%` FP32 match on 100 imgs), archived RTL & 5 decision figures + `task3_decision_guide.md`. |
+| `2027-01-01` | Synthesized final optimal configuration `optimal_balanced_fixed8_clk15` (`174.0 us`, `5,843 FPS`, `86.38%` LUT, `+2.16 ns` slack, `98.80%` C++ acc, `79` Verilog files); regenerated DSE figures; wrote `REPORT.md` and generated 6-page `CIE452_Technical_Report_MNIST_FPGA_hls4ml.pdf`. |

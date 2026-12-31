@@ -1,0 +1,144 @@
+Backend: Vitis
+ClockPeriod: 15.0
+ClockUncertainty: 27%
+HLSConfig:
+  LayerName:
+    conv1:
+      ConvImplementation: LineBuffer
+      ParallelizationFactor: 1
+      Precision:
+        accum: fixed<18,8,RND,SAT>
+        bias: fixed<8,2,RND,SAT>
+        result: fixed<8,5,RND,SAT>
+        weight: fixed<8,2,RND,SAT>
+      ReuseFactor: 9
+      Trace: false
+    conv2:
+      ConvImplementation: LineBuffer
+      ParallelizationFactor: 1
+      Precision:
+        accum: fixed<18,8,RND,SAT>
+        bias: fixed<8,2,RND,SAT>
+        result: fixed<8,5,RND,SAT>
+        weight: fixed<8,2,RND,SAT>
+      ReuseFactor: 36
+      Trace: false
+    conv3:
+      ConvImplementation: LineBuffer
+      ParallelizationFactor: 1
+      Precision:
+        accum: fixed<18,8,RND,SAT>
+        bias: fixed<8,2,RND,SAT>
+        result: fixed<8,5,RND,SAT>
+        weight: fixed<8,2,RND,SAT>
+      ReuseFactor: 216
+      Trace: false
+    fc1:
+      Precision:
+        accum: fixed<18,8,RND,SAT>
+        bias: fixed<8,2,RND,SAT>
+        result: fixed<8,5,RND,SAT>
+        weight: fixed<8,2,RND,SAT>
+      ReuseFactor: 432
+      Trace: false
+    fc_out:
+      Precision:
+        accum: fixed<18,8,RND,SAT>
+        bias: fixed<8,2,RND,SAT>
+        result: fixed<8,6,RND,SAT>
+        weight: fixed<8,2,RND,SAT>
+      ReuseFactor: 120
+      Trace: false
+    flatten:
+      Precision:
+        result: auto
+      Trace: false
+    input_image:
+      Precision:
+        result: fixed<8,2,RND,SAT>
+      Trace: false
+    pool1:
+      ConvImplementation: LineBuffer
+      Precision:
+        accum: fixed<18,8,RND,SAT>
+        result: fixed<8,5,RND,SAT>
+      ReuseFactor: 72
+      Trace: false
+    pool2:
+      ConvImplementation: LineBuffer
+      Precision:
+        accum: fixed<18,8,RND,SAT>
+        result: fixed<8,5,RND,SAT>
+      ReuseFactor: 72
+      Trace: false
+    relu1:
+      Precision:
+        result: fixed<8,5,RND,SAT>
+        table: fixed<18,8,TRN,WRAP,0>
+      ReuseFactor: 72
+      TableSize: 1024
+      Trace: false
+    relu2:
+      Precision:
+        result: fixed<8,5,RND,SAT>
+        table: fixed<18,8,TRN,WRAP,0>
+      ReuseFactor: 72
+      TableSize: 1024
+      Trace: false
+    relu3:
+      Precision:
+        result: fixed<8,5,RND,SAT>
+        table: fixed<18,8,TRN,WRAP,0>
+      ReuseFactor: 72
+      TableSize: 1024
+      Trace: false
+    relu4:
+      Precision:
+        result: fixed<8,5,RND,SAT>
+        table: fixed<18,8,TRN,WRAP,0>
+      ReuseFactor: 72
+      TableSize: 1024
+      Trace: false
+    softmax:
+      Implementation: stable
+      Precision:
+        accum: auto
+        exp_table: auto
+        inp_norm: auto
+        inv_inp: auto
+        inv_table: auto
+        result: fixed<16,6>
+        table: fixed<18,8,TRN,WRAP,0>
+      ReuseFactor: 72
+      Skip: false
+      TableSize: 1024
+      Trace: false
+  Model:
+    BitExact: null
+    Precision:
+      default: fixed<8,5,RND,SAT>
+    ReuseFactor: 72
+    Strategy: Resource
+IOType: io_stream
+InputData: null
+InputShapes:
+  input_image:
+  - 28
+  - 28
+  - 1
+KerasModel: !keras_model 'D:\Advanced Computer Architechture\FPGA HLS Assignment\hls4ml_prj\optimal_balanced_fixed8_clk15/keras_model.keras'
+OutputDir: D:\Advanced Computer Architechture\FPGA HLS Assignment\hls4ml_prj\optimal_balanced_fixed8_clk15
+OutputPredictions: null
+OutputShapes:
+  layer14_out:
+  - 10
+Part: xc7z020clg400-1
+ProjectName: myproject
+Stamp: 82e0cc21
+Version: 1.0.0
+WriterConfig:
+  Namespace: null
+  TBOutputStream: both
+  WriteEmulationConstants: false
+  WriteTar: false
+  WriteWeightsTxt: true
