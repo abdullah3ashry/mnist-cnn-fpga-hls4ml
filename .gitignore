@@ -20,12 +20,24 @@ Thumbs.db
 *.backup.log
 *.backup.jou
 
+# Local-only workflow, assignment spec, duplicate models, and non-winner RTL/HLS archives
+AGENTS.md
+PROGRESS.md
+CIE452_Assignment_FPGA_HLS_hls4ml.pdf
+models/mnist_cnn_fp32.h5
+results/task3/baseline_validation_1000.npz
+results/task3/rtl_baseline/
+results/task3/rtl_balanced/
+hls4ml_prj/*
+!hls4ml_prj/optimal_balanced_fixed8_clk15/
+
 # HLS build intermediates and compiled binaries (keep C++ sources, scripts, reports, and Verilog RTL)
-hls4ml_prj/*/*_prj/solution1/.autopilot/
-hls4ml_prj/*/*_prj/solution1/csim/build/
-hls4ml_prj/*/*_prj/solution1/impl/
-hls4ml_prj/*/*_prj/solution1/syn/systemc/
-hls4ml_prj/*/*_prj/solution1/syn/vhdl/
+hls4ml_prj/*/*_prj/
+hls4ml_prj/*/tb_data/
+hls4ml_prj/*/keras_model.keras
+hls4ml_prj/*/build_lib.sh
+hls4ml_prj/*/build_opt.tcl
+hls4ml_prj/*/vivado_synth.tcl
 hls4ml_prj/*/firmware/*.dll
 hls4ml_prj/*/firmware/*.so
 *.o
