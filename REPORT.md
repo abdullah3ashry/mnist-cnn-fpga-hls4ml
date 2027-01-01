@@ -1,11 +1,9 @@
 # CIE 452 — Technical Report: MNIST CNN Training, Fixed-Point Quantization, and FPGA RTL Generation Using `hls4ml`
 
-**Institution:** Zewail City of Science and Technology  
 **Course:** Advanced Computer Architecture `[CIE 452]` — Fall 2026  
-**Author:** Abdullah Abdelsamea Mohamed  
+**Author:** Abdullah Ahmed (`ID: 202200206`)  
 **Target FPGA:** Xilinx Zynq-7020 (`xc7z020clg400-1`: `53,200` LUTs, `106,400` FFs, `220` DSP48E1, `280` BRAM18K)  
-**Toolchains:** Python `3.12.16`, TensorFlow `2.22.1` / Keras `3.16.0`, `hls4ml 1.4.0`, AMD Vitis HLS `2026.1`, bundled MinGW `g++ 10.0.0`  
-**Repository:** `https://github.com/abdullah3ashry/mnist-cnn-fpga-hls4ml`
+**Toolchains:** Python `3.12.16`, TensorFlow `2.22.1` / Keras `3.16.0`, `hls4ml 1.4.0`, AMD Vitis HLS `2026.1`, bundled MinGW `g++ 10.0.0`
 
 > **Important Distinction:** RTL generation and Vitis HLS synthesis do **not** by themselves demonstrate physical FPGA deployment. Because no physical FPGA board was programmed or measured in this work, **all latency, initiation interval (II), clock period / Fmax, throughput, and LUT/FF/DSP/BRAM utilization figures reported herein are Vitis HLS 2026.1 synthesis estimates**, not measured physical board performance.
 

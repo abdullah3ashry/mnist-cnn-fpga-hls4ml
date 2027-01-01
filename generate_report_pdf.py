@@ -101,7 +101,7 @@ def build_pdf() -> None:
         topMargin=0.6 * inch,
         bottomMargin=0.65 * inch,
         title="CIE 452 Technical Report: MNIST CNN to FPGA via hls4ml",
-        author="Abdullah Abdelsamea Mohamed",
+        author="Abdullah Ahmed (202200206)",
     )
     avail_w = letter[0] - 1.2 * inch
 
@@ -118,12 +118,12 @@ def build_pdf() -> None:
     story = []
 
     # Header
-    story.append(Paragraph("Zewail City of Science and Technology | Advanced Computer Architecture [CIE 452] — Fall 2026", s_sub))
+    story.append(Paragraph("Advanced Computer Architecture [CIE 452] — Fall 2026", s_sub))
     story.append(Paragraph("CNN Training, Fixed-Point Quantization, and FPGA RTL Generation Using hls4ml and Vitis HLS 2026.1", s_title))
     story.append(Paragraph(
-        "<b>Author:</b> Abdullah Abdelsamea Mohamed &nbsp;|&nbsp; "
-        "<b>Target FPGA:</b> Xilinx Zynq-7020 (xc7z020clg400-1) &nbsp;|&nbsp; "
-        "<b>Repository:</b> https://github.com/abdullah3ashry/mnist-cnn-fpga-hls4ml",
+        "<b>Author:</b> Abdullah Ahmed &nbsp;|&nbsp; "
+        "<b>ID:</b> 202200206 &nbsp;|&nbsp; "
+        "<b>Target FPGA:</b> Xilinx Zynq-7020 (xc7z020clg400-1)",
         s_body,
     ))
 
